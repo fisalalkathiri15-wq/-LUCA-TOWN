@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lucca Town | Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3eadb;
+  --primary:#6b4a2b;
+  --secondary:#8a6846;
+  --card:#fff7ec;
+}
+*{box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{margin:0;background:linear-gradient(180deg,#f6efe4,#efe3cf);color:var(--primary)}
+header{background:var(--card);padding:22px;border-bottom:4px solid var(--primary);text-align:center;position:sticky;top:0;z-index:10}
+nav a{margin:0 12px;cursor:pointer;font-weight:700}
+.page{display:none;max-width:1300px;margin:auto;padding:40px;animation:fade .4s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{background:var(--card);border:2px solid var(--secondary);border-radius:18px;padding:20px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.card img{width:100%;height:160px;border-radius:12px;background:#ddd;object-fit:cover}
+.price{font-weight:900;margin:8px 0}
+.qty{display:flex;justify-content:center;gap:10px;margin:10px 0}
+.qty button{padding:6px 12px}
+button{background:var(--primary);color:#fff;border:none;padding:10px 16px;border-radius:10px;cursor:pointer}
+button:hover{background:#54361f}
+.cart-fab{position:fixed;bottom:20px;left:20px;background:var(--secondary);color:#fff;padding:14px 22px;border-radius:50px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+input{width:100%;padding:12px;border-radius:10px;border:2px solid var(--secondary)}
+.delete-btn{background:#c0392b;padding:4px 10px;margin-left:6px;border-radius:6px;}
+.delete-btn:hover{background:#922b21}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>★𝑳𝒖𝒄𝒂 𝑻𝒐𝒘𝒏 ★  STORE</h1>
+  <nav>
+    <a onclick="show('home')">الرئيسية</a>
+    <a onclick="show('rp')">منتجات الرول بلاي</a>
+    <a onclick="show('discord')">منتجات الدسكورد</a>
+    <a onclick="show('services')">الخدمات الإضافية</a>
+    <a onclick="show('cart')">السلة</a>
+  </nav>
+
+</header>
+
+<!-- الصفحة الرئيسية -->
+<section id="home" class="page active">
+  <h2>🛒 متجر لوكا تاون الرسمي</h2>
+  <p>     👋 مرحباً بك في متجر Lucca Town الرسمي!
+يسعدنا انضمامك لمجتمعنا داخل السيرفر وتجربة التسوق المميزة لجميع منتجات وخدمات RP وDiscord.
+
+📜 قوانين المتجر:
+1️⃣ الاحترام المتبادل: أي سلوك مسيء أو سب قد يؤدي للحظر من المتجر أو رفض الطلبات.
+2️⃣ تأكيد الطلبات بدقة: تأكد من اختيار المنتجات والكمية الصحيحة قبل إتمام الشراء.
+3️⃣ عدم مشاركة روابط أو معلومات حساسة: يرجى عدم نشر روابط التفعيل أو أي معلومات شخصية لأي شخص آخر.
+
+💡 للاستفسار أو الدعم، يمكن التواصل معنا عبر صفحة التفعيل الفوري أو السلة.  
+</section>
+
+<!-- صفحة منتجات RP -->
+<section id="rp" class="page">
+<h2>🏙️ منتجات الرول بلاي</h2>
+<div class="cards">
+  <!-- تصاريح وأوراق رسمية -->
+  <div class="card"><img src="https://cdn.discordapp.com/attachments/1443420203596648651/1455285135019610122/content.png?ex=69542b66&is=6952d9e6&hm=42f939420bdd9c178a0246cd20792112021ec3eee4e96ec993ce465f564ec076&"><h3>تصريح مغير صوت</h3><div class="price">1000 كرديت</div><div class="qty"><button onclick="add('تصريح مكبر صوت',1000)">+</button></div></div>
+  <div class="card"><img src="https://cdn.discordapp.com/attachments/1443420203596648651/1455285775880032482/content.png?ex=69542bfe&is=6952da7e&hm=dffedef4a93eb81834c3ffa5b5626241e7332e2b5164b6a0120afb06a95f785b&"><h3>تصريح سلاح ثقيل</h3><div class="price">1500 كرديت</div><div class="qty"><button onclick="add('تصريح سلاح ثقيل',1500)">+</button></div></div>
+  <div class="card"><img src="https://cdn.discordapp.com/attachments/1443420203596648651/1455286794630201388/content.png?ex=69542cf1&is=6952db71&hm=763613386cbe2afe2dc0a0d81cfb7e92dcdbe1fb7a9428a756b68a8d09f7bde2&"><h3>تصريح سلاح خفيف</h3><div class="price">1000 كرديت</div><div class="qty"><button onclick="add('تصريح سلاح خفيف',1000)">+</button></div></div>
+  <div class="card"><img src="https://cdn.discordapp.com/attachments/1443420203596648651/1455287307056840755/content.png?ex=69542d6b&is=6952dbeb&hm=81f910697604aa335b63884c726b4f046f8ab929efc86fc8c18d48e35cc906ae&"><h3>رخصة تاكسي</h3><div class="price">30 كرديت</div><div class="qty"><button onclick="add('رخصة تاكسي',30)">+</button></div></div>
+  <div class="card"><img src="https://cdn.discordapp.com/attachments/1423613667873788015/1455689866368258232/1.png?ex=695998d5&is=69584755&hm=bcbf02336c5a7411fba2d22d1c496190ca7909b4741ffae6c5d381832c267849&"><h3>تصريح متجر خاص</h3><div class="price">800 كرديت</div><div class="qty"><button onclick="add('تصريح متجر خاص',800)">+</button></div></div>
+
+  <!-- مركبات -->
+  <div class="card"><img src="https://cdn.discordapp.com/attachments/1423613667873788015/1455690764565741629/content.png?ex=695999ab&is=6958482b&hm=a1d5ccc4f3d6fd0baaeedf938c4789106f88a472e464de993f6905ed43fdb13b&"><h3>سيارة فاخرة</h3><div class="price">450 كرديت</div><div class="qty"><button onclick="add('سيارة فاخرة',450)">+</button></div></div>
+
+  <!-- عقارات وأراضي -->
+  <div class="card"><img src="https://cdn.discordapp.com/attachments/1423613667873788015/1455692371772838114/content.png?ex=69599b2a&is=695849aa&hm=3afd521205ed1e03a5c165dfaf5ee161756f3db89a23cf98b2dcca9ba8b01ab1&"><h3>شقة</h3><div class="price">1000 كرديت</div><div class="qty"><button onclick="add('شقة',1000)">+</button></div></div>
+  <div class="card"><img src="https://cdn.discordapp.com/attachments/1443420206470004759/1456830736538538125/content.png?ex=6959cada&is=6958795a&hm=63a3de2f28f01fc45076e23a37f5e3652afd257e862e43e982ce2067302f3a58&"><h3>فيلا</h3><div class="price">2500 كرديت</div><div class="qty"><button onclick="add('فيلا',2500)">+</button></div></div>
+
+  <!-- شركات واستثمارات -->
+  <div class="card"><img src="https://cdn.discordapp.com/attachments/1443420206470004759/1456831575273509016/content.png?ex=6959cba2&is=69587a22&hm=c7136c84355fe3d10723bea2426fb5c6ecc2ac8eaed0ef83c5cf4f6709d4f2d3&"><h3>شراكة تجارية</h3><div class="price">2010 كرديت</div><div class="qty"><button onclick="add('شراكة تجارية',2010)">+</button></div></div>
+  <div class="card"><img src="https://cdn.discordapp.com/attachments/1443420206470004759/1456832734973399040/content.png?ex=6959ccb6&is=69587b36&hm=ef10836a38db7c56006347f09ad6db5ca39346f01d3228b5c32341c4f177394d&"><h3>فتح  ورشة</h3><div class="price">5000 كرديت</div><div class="qty"><button onclick="add('فتح مصنع أو ورشة',5000)">+</button></div></div>
+
+
+  
+</div>
+</section>
+
+<!-- صفحة منتجات Discord -->
+<section id="discord" class="page">
+<h2>💎 منتجات الدسكورد</h2>
+<div class="cards">
+  <div class="card"><img src="https://cdn.discordapp.com/attachments/1443420206289391715/1456834267303903253/content.png?ex=6959ce23&is=69587ca3&hm=5a202ffa8590d7f75e1d3f11384725e9f066222553d29312b1fc1afeb3e5d76c&"><h3>VIP Gold</h3><div class="price">6000 كرديت</div><div class="qty"><button onclick="add('VIP Gold',6000)">+</button></div></div>
+  <div class="card"><img src="https://cdn.discordapp.com/attachments/1443420206289391715/1456834745378930932/content.png?ex=6959ce95&is=69587d15&hm=a5a68e1727dfc97ae28f44c3ab51d6aac0fa466793292a34a1a6b0dc6c92bc40&"><h3>VIP Platinum</h3><div class="price">8000 كرديت</div><div class="qty"><button onclick="add('VIP Platinum',8000)">+</button></div></div>
+</div>
+</section>
+
+
+ 
+<!-- صفحة الخدمات الإضافية -->
+<section id="services" class="page">
+<h2>🛠️ الخدمات الإضافية</h2>
+<div class="cards">
+  <div class="card"><img src="https://cdn.discordapp.com/attachments/1443420203596648651/1455274264549916774/background.png?ex=69542146&is=6952cfc6&hm=d53dc106b32d5f33a393bb1907caa02b5289a2539d1dc5d249936e46bbcf31a4&"><h3>تصميم شعار أو علامة تجارية</h3><div class="price">1500 كرديت</div><div class="qty"><button onclick="add('تصميم شعار أو علامة تجارية',1500)">+</button></div></div>
+</div>
+</section>
+
+<!-- صفحة السلة -->
+<section id="cart" class="page">
+<h2>🧾 السلة</h2>
+<div id="items"></div>
+<h3>اسمك في الدسكورد</h3>
+<input id="name" placeholder="Ahmed#0001">
+<button onclick="checkout()">إتمام الشراء</button>
+</section>
+
+<div class="cart-fab" onclick="show('cart')">🛒 السلة</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem('cart')||'{}');
+const pages=document.querySelectorAll('.page');
+function show(id){pages.forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');render();}
+function add(name,price){cart[name]?cart[name].qty++:cart[name]={price,qty:1};save();}
+function save(){localStorage.setItem('cart',JSON.stringify(cart));render();}
+function render(){
+  let el=document.getElementById('items');
+  if(!el) return;
+  let total=0;
+  el.innerHTML=Object.keys(cart).map(k=>{
+    let i=cart[k];
+    total+=i.price*i.qty;
+    return `<p>${k} × ${i.qty} — ${i.price*i.qty} كرديت <button class="delete-btn" onclick="remove('${k}')">حذف</button></p>`;
+  }).join('')+`<hr><b>💰 المجموع: ${total} كرديت</b>`;
+}
+function remove(name){delete cart[name];save();}
+function checkout(){
+  let n=document.getElementById('name').value;
+  if(!n || !Object.keys(cart).length) return alert('أدخل الاسم والسلة');
+  let total=0;
+  let list=Object.keys(cart).map(k=>{
+    let i=cart[k];
+    total+=i.price*i.qty;
+    return `• ${k} × ${i.qty}`;
+  }).join('\n');
+  fetch('https://discord.com/api/webhooks/1448236816477196298/4x-r2FZVe__cA57iJ8FrDG5TrR4Wnff7rrSm1t915Wd1Dp12UcWEOTARsSlfd25br8Zv',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({embeds:[{title:'🛒 طلب شراء جديد | Lucca Town',color:7500402,fields:[{name:'👤 اسم الدسكورد',value:n},{name:'📦 المنتجات',value:list},{name:'💰 المجموع',value:total+' كرديت'}]}]})
+  });
+  alert('تم إرسال الطلب');
+  cart={};
+  localStorage.removeItem('cart');
+  document.getElementById('name').value='';
+  render();
+}
+render();
+</script>
+
+</body>
+</html>
